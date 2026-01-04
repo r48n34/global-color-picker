@@ -25,7 +25,7 @@ function CopyColor({ colorCode }: CopyColorProps) {
                     setTimeout( () => setCopied(false), 1200);
                 }}
             >
-                { copied ? <CircleCheck color={'#2d8660'} size="1.425rem"/> :<Copy size="1.425rem"/>}
+                { copied ? <CircleCheck color={'#2d8660'} size="1.225rem"/> : <Copy size="1.225rem"/>}
             </ActionIcon>
         </Tooltip>
         </>

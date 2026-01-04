@@ -15,8 +15,9 @@ function ColorDropper({ setColorCode, colorArrStore, setColorArrStore }: ColorDr
         <>
         <Tooltip label="Pick Color" withArrow zIndex={9999}>
             <ActionIcon
-                color="#dbdbdb"
-                variant="subtle"
+                size="xl"
+                color="blue"
+                variant="light"
                 onClick={async () => {
                     try {
                         hidePOPUp();   
@@ -39,7 +40,7 @@ function ColorDropper({ setColorCode, colorArrStore, setColorArrStore }: ColorDr
                     }
                 }}
             >
-                <Ballpen size="1.425rem" />
+                <Ballpen size="1.625rem" />
             </ActionIcon>
         </Tooltip>
         </>

@@ -33,7 +33,7 @@ export function Main() {
         <Box style={{ padding: 8, width: "470px", height: "100%", overflow: "hidden" }}>
             <Toaster />
 
-            <Text ta="center" mb={4} fw={300} fz={22}>
+            <Text ta="left" mb={4} ml={12} fw={300} fz={16} c='dimmed'>
                 🧭 Global Color Picker
             </Text>
 
@@ -65,20 +65,24 @@ export function Main() {
                     withPicker={false}
                     fullWidth
                     swatchesPerRow={12}
-                    swatches={colorArrStore}
+                    swatches={colorArrStore.reverse()}
                 />
             </Container>
 
             <Card
                 shadow="sm"
                 mt={4}
+                // ml={12}
+                // mr={12}
                 padding="xs"
                 radius="md"
                 withBorder
                 style={{ overflow: "visible", position: 'sticky', top: 10, zIndex: 3000 }}
             >
                 <Group justify="space-between">
-                    <Group>
+                    <Group
+                    // align="end"
+                    >
                         <ColorDropper
                             setColorCode={setColorCode}
                             colorArrStore={colorArrStore}
@@ -94,11 +98,11 @@ export function Main() {
                     </Group>
 
                     <ColorInput
-                        size="sm"
+                        size="md"
                         withEyeDropper={false}
                         value={colorCode}
                         radius="md"
-                        variant="unstyled"
+                        // variant="unstyled"
                         popoverProps={{
                             zIndex: 9999,
                             position: "bottom"

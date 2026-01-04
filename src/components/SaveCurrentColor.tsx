@@ -16,7 +16,7 @@ function SaveCurrentColor({ pushCurrentColor }: SaveCurrentColorProps) {
                     onClick={() => pushCurrentColor()}
                     variant="subtle"
                 >
-                    <FileSymlink size="1.425rem" />
+                    <FileSymlink size="1.225rem" />
                 </ActionIcon>
             </Tooltip>
         </>
