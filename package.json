@@ -2,39 +2,46 @@
   "name": "global-color-picker",
   "displayName": "Global color picker",
   "description": "A simple Google Chrome extension for picking color in all of your screen.",
-  "version": "4.1.0",
+  "version": "5.0.0",
   "author": "reemo",
   "scripts": {
     "dev": "plasmo dev --verbose",
     "build": "plasmo build",
-    "package": "plasmo package"
+    "package": "plasmo package",
+    "test": "node --test src/utilis/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "fmt": "prettier --write src",
+    "fmt:check": "prettier --check src"
   },
   "dependencies": {
-    "@emotion/react": "^11.11.1",
-    "@mantine/core": "^8.3.10",
-    "@mantine/hooks": "^8.3.10",
-    "@plasmohq/storage": "^1.6.1",
-    "@uiw/react-color": "^1.3.0",
-    "plasmo": "0.75.2",
-    "react": "18.2.0",
-    "react-dom": "18.2.0",
-    "react-hot-toast": "^2.4.1",
-    "tabler-icons-react": "^1.56.0"
+    "@mantine/core": "^9.9.2",
+    "@mantine/hooks": "^9.9.2",
+    "@plasmohq/storage": "^1.15.0",
+    "@tabler/icons-react": "^3.62.0",
+    "plasmo": "0.90.5",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-hot-toast": "^2.6.1"
   },
   "devDependencies": {
-    "@plasmohq/prettier-plugin-sort-imports": "3.6.4",
-    "@types/chrome": "0.0.237",
-    "@types/node": "20.2.4",
-    "@types/react": "18.2.7",
-    "@types/react-dom": "18.2.4",
-    "postcss": "^8.4.49",
-    "postcss-preset-mantine": "^1.17.0",
+    "@ianvs/prettier-plugin-sort-imports": "^4.7.1",
+    "@types/chrome": "^0.3.10",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "postcss": "^8.5.35",
+    "postcss-preset-mantine": "1.17.0",
     "postcss-simple-vars": "^7.0.1",
-    "prettier": "2.8.8",
-    "typescript": "5.0.4"
+    "prettier": "3.10.3",
+    "typescript": "6.0.3"
   },
   "manifest": {
+    "action": {},
+    "permissions": [
+      "storage"
+    ],
     "host_permissions": [
+      "http://*/*",
       "https://*/*"
     ]
   },

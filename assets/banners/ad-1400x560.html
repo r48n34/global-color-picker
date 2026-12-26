@@ -1,0 +1,1040 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1400, initial-scale=1.0" />
+    <title>Global Color Picker — 1400×560 Ad Canvas</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        width: 1400px;
+        height: 560px;
+        overflow: hidden;
+        background: #090d16;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto,
+          Helvetica, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        color: #f4f7fc;
+      }
+
+      .canvas {
+        position: relative;
+        width: 1400px;
+        height: 560px;
+        overflow: hidden;
+        background:
+          radial-gradient(
+            circle at 76% 18%,
+            rgba(56, 189, 248, 0.42) 0%,
+            rgba(56, 189, 248, 0) 42%
+          ),
+          radial-gradient(
+            circle at 58% 72%,
+            rgba(168, 167, 254, 0.46) 0%,
+            rgba(168, 167, 254, 0) 44%
+          ),
+          radial-gradient(
+            circle at 90% 84%,
+            rgba(244, 114, 182, 0.36) 0%,
+            rgba(244, 114, 182, 0) 42%
+          ),
+          radial-gradient(
+            circle at 12% 88%,
+            rgba(99, 102, 241, 0.28) 0%,
+            rgba(99, 102, 241, 0) 44%
+          ),
+          linear-gradient(135deg, #090d18 0%, #0d1324 52%, #11152a 100%);
+      }
+
+      /* Subtle architectural grid */
+      .grid-lines {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+          linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.035) 1px,
+            transparent 1px
+          );
+        background-size: 48px 48px;
+        mask-image: radial-gradient(
+          ellipse 85% 95% at 68% 50%,
+          #000 30%,
+          transparent 95%
+        );
+        -webkit-mask-image: radial-gradient(
+          ellipse 85% 95% at 68% 50%,
+          #000 30%,
+          transparent 95%
+        );
+      }
+
+      /* Soft blurred background website shapes behind the floating glass panels */
+      .bg-site {
+        position: absolute;
+        right: 40px;
+        top: 34px;
+        width: 820px;
+        height: 492px;
+        border-radius: 22px;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        background: rgba(255, 255, 255, 0.02);
+        overflow: hidden;
+        opacity: 0.72;
+      }
+
+      .bg-blob {
+        position: absolute;
+        border-radius: 999px;
+        filter: blur(42px);
+      }
+
+      .bg-blob-1 {
+        width: 260px;
+        height: 260px;
+        left: 110px;
+        top: -20px;
+        background: #818cf8;
+        opacity: 0.55;
+      }
+
+      .bg-blob-2 {
+        width: 240px;
+        height: 240px;
+        right: 60px;
+        top: 40px;
+        background: #22d3ee;
+        opacity: 0.45;
+      }
+
+      .bg-blob-3 {
+        width: 280px;
+        height: 220px;
+        right: 120px;
+        bottom: -40px;
+        background: #fb7185;
+        opacity: 0.48;
+      }
+
+      .bg-blob-4 {
+        width: 220px;
+        height: 220px;
+        left: 260px;
+        bottom: 20px;
+        background: #a855f7;
+        opacity: 0.44;
+      }
+
+      .bg-bar {
+        position: absolute;
+        height: 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.14);
+      }
+
+      .bg-card {
+        position: absolute;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      /* Left editorial copy */
+      .copy {
+        position: absolute;
+        left: 62px;
+        top: 0;
+        bottom: 0;
+        width: 430px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        z-index: 3;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        width: fit-content;
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        color: #dbe6ff;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        margin-bottom: 22px;
+      }
+
+      .eyebrow-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: #a8a7fe;
+        box-shadow: 0 0 12px #a8a7fe;
+      }
+
+      h1 {
+        font-size: 62px;
+        font-weight: 800;
+        line-height: 1.02;
+        letter-spacing: -0.04em;
+        margin-bottom: 18px;
+        background: linear-gradient(180deg, #ffffff 0%, #dce4ff 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .subtitle {
+        font-size: 17px;
+        line-height: 1.5;
+        color: #b9c5dc;
+        max-width: 390px;
+        margin-bottom: 26px;
+      }
+
+      .feature-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .feature-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 13px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #e9effd;
+        background: rgba(20, 26, 42, 0.56);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+      }
+
+      .pill-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+      }
+
+      /* Right floating glassmorphism panels */
+      .stage {
+        position: absolute;
+        left: 510px;
+        right: 48px;
+        top: 0;
+        bottom: 0;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 18px;
+        z-index: 4;
+      }
+
+      .glass-window {
+        position: relative;
+        border-radius: 24px;
+        padding: 15px;
+        background: linear-gradient(
+          145deg,
+          rgba(22, 28, 46, 0.54) 0%,
+          rgba(12, 16, 28, 0.44) 100%
+        );
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        box-shadow:
+          0 28px 64px rgba(0, 0, 0, 0.48),
+          0 8px 22px rgba(0, 0, 0, 0.28),
+          inset 0 1px 0 rgba(255, 255, 255, 0.32),
+          inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(26px) saturate(190%);
+        -webkit-backdrop-filter: blur(26px) saturate(190%);
+      }
+
+      .details-panel {
+        width: 382px;
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+      }
+
+      .picker-panel {
+        width: 416px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .win-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 2px 4px;
+      }
+
+      .win-title-group {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+
+      .active-dot {
+        width: 11px;
+        height: 11px;
+        border-radius: 999px;
+        background: #a8a7fe;
+        border: 1px solid rgba(255, 255, 255, 0.72);
+        box-shadow: 0 0 14px rgba(168, 167, 254, 0.95);
+      }
+
+      .title-swatch {
+        width: 24px;
+        height: 24px;
+        border-radius: 8px;
+        background: #a8a7fe;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+      }
+
+      .win-title {
+        font-size: 15px;
+        font-weight: 650;
+        color: #f4f7fc;
+        letter-spacing: 0.01em;
+      }
+
+      .win-subtitle {
+        font-size: 11px;
+        color: #c2cde0;
+      }
+
+      .close-x {
+        width: 26px;
+        height: 26px;
+        border-radius: 999px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #dbe4f4;
+        font-size: 16px;
+      }
+
+      .glass-section {
+        border-radius: 18px;
+        padding: 12px 13px;
+        background: rgba(18, 24, 38, 0.34);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        box-shadow:
+          0 8px 20px rgba(0, 0, 0, 0.2),
+          inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      }
+
+      /* Details Panel Tabs & Ring */
+      .tab-bar {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 5px;
+        padding: 4px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+      }
+
+      .tab {
+        padding: 5px 8px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 550;
+        color: #cbd5e8;
+        text-align: center;
+        white-space: nowrap;
+      }
+
+      .tab.active {
+        color: #ffffff;
+        background: rgba(168, 167, 254, 0.34);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      }
+
+      .ring-area {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 4px 2px;
+      }
+
+      .ring-wrap {
+        position: relative;
+        width: 158px;
+        height: 158px;
+        flex-shrink: 0;
+      }
+
+      .ring-wheel {
+        position: absolute;
+        inset: 0;
+        border-radius: 999px;
+        background: conic-gradient(
+          from 0deg,
+          #ff0000 0deg,
+          #ffff00 60deg,
+          #00ff00 120deg,
+          #00ffff 180deg,
+          #0000ff 240deg,
+          #ff00ff 300deg,
+          #ff0000 360deg
+        );
+        -webkit-mask: radial-gradient(
+          farthest-side,
+          transparent calc(100% - 28px),
+          #000 calc(100% - 27px)
+        );
+        mask: radial-gradient(
+          farthest-side,
+          transparent calc(100% - 28px),
+          #000 calc(100% - 27px)
+        );
+      }
+
+      .ring-lines {
+        position: absolute;
+        inset: 0;
+      }
+
+      .ring-center {
+        position: absolute;
+        inset: 34px;
+        border-radius: 999px;
+        background: rgba(16, 22, 34, 0.72);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 5px;
+      }
+
+      .ring-center-fill {
+        width: 100%;
+        height: 100%;
+        border-radius: 999px;
+        background: #a8a7fe;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #111827;
+        font-size: 11px;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .ring-dot {
+        position: absolute;
+        width: 16px;
+        height: 16px;
+        border-radius: 999px;
+        transform: translate(-50%, -50%);
+        border: 2px solid #ffffff;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+      }
+
+      .ring-dot.base {
+        width: 21px;
+        height: 21px;
+        border-width: 2.5px;
+      }
+
+      .harmony-cards {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        flex: 1;
+        min-width: 0;
+      }
+
+      .harmony-item {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 7px 9px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+      }
+
+      .h-dot {
+        width: 22px;
+        height: 22px;
+        border-radius: 7px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        flex-shrink: 0;
+      }
+
+      .h-role {
+        font-size: 9.5px;
+        color: #b4c0d6;
+      }
+
+      .h-hex {
+        font-size: 11.5px;
+        font-weight: 700;
+        color: #f4f7fc;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .strip-row {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 6px;
+      }
+
+      .strip-label {
+        font-size: 10px;
+        font-weight: 600;
+        color: #c2cde0;
+        margin-bottom: 5px;
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .strip-chip {
+        height: 22px;
+        border-radius: 7px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+      }
+
+      .contrast-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .contrast-chip {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 6px 10px;
+        border-radius: 11px;
+        font-size: 12px;
+        font-weight: 700;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .badge {
+        font-size: 9.5px;
+        padding: 2px 6px;
+        border-radius: 999px;
+        background: rgba(16, 185, 129, 0.28);
+        border: 1px solid rgba(52, 211, 153, 0.55);
+        color: #ecfdf5;
+      }
+
+      /* Main Picker Panel readouts & swatches */
+      .readout-grid {
+        display: grid;
+        grid-template-columns: 0.85fr 1.05fr 1.2fr;
+        gap: 8px;
+      }
+
+      .readout-tile {
+        padding: 9px 10px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+      }
+
+      .r-label {
+        font-size: 9.5px;
+        font-weight: 600;
+        letter-spacing: 0.07em;
+        color: #c2cde0;
+        text-transform: uppercase;
+        margin-bottom: 2px;
+      }
+
+      .r-val {
+        font-size: 12.5px;
+        font-weight: 700;
+        color: #ffffff;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+
+      .history-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: #d6def0;
+      }
+
+      .history-actions {
+        display: flex;
+        gap: 8px;
+        color: #d6def0;
+      }
+
+      .swatch-row {
+        display: grid;
+        grid-template-columns: repeat(9, 1fr);
+        gap: 6px;
+      }
+
+      .swatch {
+        aspect-ratio: 1;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .swatch.active {
+        border: 1.5px solid #ffffff;
+        box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.45);
+        color: #111827;
+      }
+
+      .swatch.more {
+        background: rgba(255, 255, 255, 0.12);
+        color: #f4f7fc;
+        font-size: 13px;
+      }
+
+      .dock {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        border-radius: 20px;
+        padding: 10px 12px;
+        background: rgba(20, 26, 42, 0.46);
+        border: 1px solid rgba(255, 255, 255, 0.26);
+        box-shadow:
+          0 12px 28px rgba(0, 0, 0, 0.3),
+          inset 0 1px 0 rgba(255, 255, 255, 0.26);
+      }
+
+      .dock-btns {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .dropper-btn {
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(59, 130, 246, 0.34);
+        border: 1px solid rgba(96, 165, 250, 0.56);
+        box-shadow:
+          0 4px 16px rgba(59, 130, 246, 0.36),
+          inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      }
+
+      .icon-btn {
+        width: 34px;
+        height: 34px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #eef3fc;
+      }
+
+      .hex-input {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        height: 42px;
+        padding: 0 14px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        font-size: 14.5px;
+        font-weight: 600;
+        color: #ffffff;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .input-swatch {
+        width: 22px;
+        height: 22px;
+        border-radius: 999px;
+        background: #a8a7fe;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+      }
+
+      svg {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="canvas">
+      <div class="grid-lines"></div>
+
+      <!-- Simulated vibrant blurred webpage behind the glass panels -->
+      <div class="bg-site">
+        <div class="bg-blob bg-blob-1"></div>
+        <div class="bg-blob bg-blob-2"></div>
+        <div class="bg-blob bg-blob-3"></div>
+        <div class="bg-blob bg-blob-4"></div>
+        <div
+          class="bg-bar"
+          style="width: 180px; left: 40px; top: 34px"></div>
+        <div
+          class="bg-bar"
+          style="width: 300px; left: 40px; top: 68px; height: 22px"></div>
+        <div
+          class="bg-card"
+          style="width: 230px; height: 150px; left: 40px; top: 130px"></div>
+        <div
+          class="bg-card"
+          style="width: 230px; height: 150px; left: 290px; top: 130px"></div>
+        <div
+          class="bg-card"
+          style="width: 230px; height: 150px; right: 40px; top: 130px"></div>
+        <div
+          class="bg-card"
+          style="width: 480px; height: 130px; left: 40px; bottom: 40px"></div>
+        <div
+          class="bg-card"
+          style="width: 230px; height: 130px; right: 40px; bottom: 40px"></div>
+      </div>
+
+      <!-- Left Ad Copy -->
+      <div class="copy">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          CHROME EXTENSION · V5.0
+        </div>
+        <h1>Global Color<br />Picker</h1>
+        <p class="subtitle">
+          See-through frosted glass overlay. Pick, analyze &amp; harmonize any
+          color anywhere on your screen.
+        </p>
+        <div class="feature-pills">
+          <span class="feature-pill">
+            <span class="pill-dot" style="background: #60a5fa"></span>
+            EyeDropper API
+          </span>
+          <span class="feature-pill">
+            <span class="pill-dot" style="background: #a8a7fe"></span>
+            Color Ring
+          </span>
+          <span class="feature-pill">
+            <span class="pill-dot" style="background: #34d399"></span>
+            WCAG Contrast
+          </span>
+        </div>
+      </div>
+
+      <!-- Right Side: Real Floating Glass Panels -->
+      <div class="stage">
+        <!-- Color Details Floating Panel -->
+        <div class="glass-window details-panel">
+          <div class="win-header">
+            <div class="win-title-group">
+              <div class="title-swatch"></div>
+              <div>
+                <div class="win-title">Color Details</div>
+                <div class="win-subtitle">Soft Indigo · #A8A7FE</div>
+              </div>
+            </div>
+            <div class="close-x">×</div>
+          </div>
+
+          <div class="tab-bar">
+            <div class="tab">Overview</div>
+            <div class="tab active">Ring &amp; Harmonies</div>
+            <div class="tab">Tints &amp; Tones</div>
+          </div>
+
+          <div class="glass-section">
+            <div class="ring-area">
+              <div class="ring-wrap" id="ring-wrap">
+                <div class="ring-wheel"></div>
+                <svg
+                  class="ring-lines"
+                  width="158"
+                  height="158"
+                  viewBox="0 0 158 158"
+                  id="ring-lines"></svg>
+                <div class="ring-center">
+                  <div class="ring-center-fill">#A8A7FE</div>
+                </div>
+              </div>
+
+              <div class="harmony-cards">
+                <div class="harmony-item">
+                  <div class="h-dot" style="background: #a8a7fe"></div>
+                  <div>
+                    <div class="h-role">Base · 241°</div>
+                    <div class="h-hex">#A8A7FE</div>
+                  </div>
+                </div>
+                <div class="harmony-item">
+                  <div class="h-dot" style="background: #fea8a7"></div>
+                  <div>
+                    <div class="h-role">Triad +120°</div>
+                    <div class="h-hex">#FEA8A7</div>
+                  </div>
+                </div>
+                <div class="harmony-item">
+                  <div class="h-dot" style="background: #a7fea8"></div>
+                  <div>
+                    <div class="h-role">Triad +240°</div>
+                    <div class="h-hex">#A7FEA8</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-section">
+            <div class="strip-label">
+              <span>Tints</span>
+              <span>Shades</span>
+            </div>
+            <div class="strip-row" id="tints-row" style="margin-bottom: 8px"></div>
+            <div class="contrast-row">
+              <div
+                class="contrast-chip"
+                style="background: #a8a7fe; color: #000000">
+                <span>Aa 9.62:1</span>
+                <span
+                  class="badge"
+                  style="
+                    background: rgba(17, 24, 39, 0.78);
+                    color: #86efac;
+                    border-color: rgba(134, 239, 172, 0.5);
+                  "
+                  >AAA</span
+                >
+              </div>
+              <div
+                class="contrast-chip"
+                style="background: #575801; color: #fefefe">
+                <span>Invert</span>
+                <span style="font-size: 10.5px; opacity: 0.9">#575801</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main Picker Floating Panel -->
+        <div class="glass-window picker-panel">
+          <div class="win-header">
+            <div class="win-title-group">
+              <span class="active-dot"></span>
+              <div class="win-title">Global Color Picker</div>
+            </div>
+            <div class="close-x">×</div>
+          </div>
+
+          <div class="glass-section">
+            <div class="readout-grid">
+              <div class="readout-tile">
+                <div class="r-label">HEX</div>
+                <div class="r-val">#A8A7FE</div>
+              </div>
+              <div class="readout-tile">
+                <div class="r-label">RGB</div>
+                <div class="r-val">rgb(168,167,254)</div>
+              </div>
+              <div class="readout-tile">
+                <div class="r-label">HSL</div>
+                <div class="r-val">hsl(241,98%,83%)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-section">
+            <div class="history-header">
+              <span>History color</span>
+              <div class="history-actions">
+                <!-- Palette icon -->
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path
+                    d="M12 21a9 9 0 0 1 0 -18c4.97 0 9 3.582 9 8c0 1.06 -.474 2.078 -1.318 2.828c-.844 .75 -1.989 1.172 -3.182 1.172h-2.5a2 2 0 0 0 -1 3.75a1.3 1.3 0 0 1 -1 2.25" />
+                  <circle cx="8.5" cy="10.5" r="1" fill="currentColor" />
+                  <circle cx="12.5" cy="7.5" r="1" fill="currentColor" />
+                  <circle cx="16.5" cy="10.5" r="1" fill="currentColor" />
+                </svg>
+                <!-- Trash icon -->
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M4 7h16" />
+                  <path d="M10 11v6" />
+                  <path d="M14 11v6" />
+                  <path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" />
+                  <path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="swatch-row">
+              <div class="swatch active" style="background: #a8a7fe">✓</div>
+              <div class="swatch" style="background: #0d1b5e"></div>
+              <div class="swatch" style="background: #23272f"></div>
+              <div class="swatch" style="background: #38bdf8"></div>
+              <div class="swatch" style="background: #34d399"></div>
+              <div class="swatch" style="background: #fbbf24"></div>
+              <div class="swatch" style="background: #fb7185"></div>
+              <div class="swatch" style="background: #c084fc"></div>
+              <div class="swatch more">···</div>
+            </div>
+          </div>
+
+          <div class="dock">
+            <div class="dock-btns">
+              <div class="dropper-btn">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#e8f1ff"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M14 6l7 7l-4 4" />
+                  <path
+                    d="M5.828 18.172a2.828 2.828 0 0 0 4 0l10.586 -10.586a2 2 0 0 0 0 -2.829l-1.171 -1.171a2 2 0 0 0 -2.829 0l-10.586 10.586a2.828 2.828 0 0 0 0 4" />
+                  <path d="M4 20l1.768 -1.768" />
+                </svg>
+              </div>
+              <div class="icon-btn">
+                <svg
+                  width="19"
+                  height="19"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <rect x="8" y="8" width="12" height="12" rx="2" />
+                  <path
+                    d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2" />
+                </svg>
+              </div>
+              <div class="icon-btn">
+                <svg
+                  width="19"
+                  height="19"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+                  <path d="M5 12v-7a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2h-5" />
+                  <path d="M3 16h7" />
+                  <path d="M7 13l3 3l-3 3" />
+                </svg>
+              </div>
+            </div>
+            <div class="hex-input">
+              <span class="input-swatch"></span>
+              <span>#A8A7FE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Draw mathematically exact triadic ring markers & dashed guide triangle
+      const size = 158
+      const center = size / 2
+      const radius = 65
+      const markers = [
+        { hue: 241, hex: "#A8A7FE", base: true },
+        { hue: 1, hex: "#FEA8A7", base: false },
+        { hue: 121, hex: "#A7FEA8", base: false }
+      ]
+
+      const wrap = document.getElementById("ring-wrap")
+      const svg = document.getElementById("ring-lines")
+
+      const pts = markers.map((m) => {
+        const rad = ((m.hue - 90) * Math.PI) / 180
+        return {
+          ...m,
+          x: center + radius * Math.cos(rad),
+          y: center + radius * Math.sin(rad)
+        }
+      })
+
+      for (let i = 0; i < pts.length; i++) {
+        const a = pts[i]
+        const b = pts[(i + 1) % pts.length]
+        const line = document.createElementNS(
+          "http://www.w3.org/2000/svg",
+          "line"
+        )
+        line.setAttribute("x1", a.x)
+        line.setAttribute("y1", a.y)
+        line.setAttribute("x2", b.x)
+        line.setAttribute("y2", b.y)
+        line.setAttribute("stroke", "rgba(255,255,255,0.72)")
+        line.setAttribute("stroke-width", "1.5")
+        line.setAttribute("stroke-dasharray", "3 3")
+        svg.appendChild(line)
+      }
+
+      for (const p of pts) {
+        const dot = document.createElement("div")
+        dot.className = "ring-dot" + (p.base ? " base" : "")
+        dot.style.left = p.x + "px"
+        dot.style.top = p.y + "px"
+        dot.style.backgroundColor = p.hex
+        wrap.appendChild(dot)
+      }
+
+      // Draw exact 5-step tint/shade progression strip for #A8A7FE
+      const tints = ["#C7C6FE", "#B8B7FE", "#A8A7FE", "#706FD8", "#3B3A8A"]
+      const row = document.getElementById("tints-row")
+      for (const hex of tints) {
+        const chip = document.createElement("div")
+        chip.className = "strip-chip"
+        chip.style.background = hex
+        row.appendChild(chip)
+      }
+    </script>
+  </body>
+</html>

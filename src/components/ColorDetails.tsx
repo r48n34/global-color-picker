@@ -1,47 +1,61 @@
-import { Box, Grid, Text, UnstyledButton } from "@mantine/core";
-import { hexToHSL, hexToRgb, toCopyBoard } from "~utilis/utilis";
+import { Box, Text, UnstyledButton } from "@mantine/core"
+import { useMemo } from "react"
+
+import { hexToHSL, hexToRgb, toCopyBoard } from "~utilis/utilis"
 
 type ColorDetailsProps = {
-    colorCode: string;
+  colorCode: string
 }
 
-function ColorDetails({ colorCode = "#FFFFFF" }: ColorDetailsProps){
+function ColorDetails({ colorCode = "#FFFFFF" }: ColorDetailsProps) {
+  const rgb = useMemo(() => hexToRgb(colorCode), [colorCode])
+  const hsl = useMemo(() => hexToHSL(colorCode), [colorCode])
 
-    const rgb = hexToRgb(colorCode)
-    const hls = hexToHSL(colorCode)
+  return (
+    <Box className="gcp-details-grid">
+      <UnstyledButton
+        className="gcp-detail-tile"
+        aria-label={`Copy hex color ${colorCode}`}
+        onClick={() => void toCopyBoard(colorCode)}>
+        <Box>
+          <Text className="gcp-detail-label" fz={10}>
+            Hex
+          </Text>
+          <Text className="gcp-detail-value" fz={13} fw={600}>
+            {colorCode}
+          </Text>
+        </Box>
+      </UnstyledButton>
 
-    return (
-        <>
-        <Grid mt={12}>
-            <Grid.Col span={4}>
-                <UnstyledButton onClick={ () => toCopyBoard(colorCode) }>  
-                    <Box>
-                        <Text fz={10} c="dimmed">Hex</Text>
-                        <Text fz={16}>{colorCode}</Text>
-                    </Box>
-                </UnstyledButton>
-            </Grid.Col>
+      <UnstyledButton
+        className="gcp-detail-tile"
+        aria-label={`Copy RGB color ${rgb}`}
+        onClick={() => void toCopyBoard(rgb)}>
+        <Box>
+          <Text className="gcp-detail-label" fz={10}>
+            RGB
+          </Text>
+          <Text className="gcp-detail-value" fz={13} fw={600}>
+            {rgb}
+          </Text>
+        </Box>
+      </UnstyledButton>
 
-            <Grid.Col span={4}>
-                <UnstyledButton onClick={ () => toCopyBoard(rgb) }>
-                <Box>
-                    <Text fz={10} c="dimmed">RGB</Text>
-                    <Text fz={16}>{rgb}</Text>
-                </Box>
-                </UnstyledButton>
-            </Grid.Col>
-
-            <Grid.Col span={4}>
-                <UnstyledButton onClick={ () => toCopyBoard(hls) }>
-                <Box>
-                    <Text fz={10} c="dimmed">HSL</Text>
-                    <Text fz={16}>{hls}</Text>
-                </Box>
-                </UnstyledButton>
-            </Grid.Col>
-        </Grid>
-        </>
-    )
+      <UnstyledButton
+        className="gcp-detail-tile"
+        aria-label={`Copy HSL color ${hsl}`}
+        onClick={() => void toCopyBoard(hsl)}>
+        <Box>
+          <Text className="gcp-detail-label" fz={10}>
+            HSL
+          </Text>
+          <Text className="gcp-detail-value" fz={13} fw={600}>
+            {hsl}
+          </Text>
+        </Box>
+      </UnstyledButton>
+    </Box>
+  )
 }
-    
+
 export default ColorDetails
